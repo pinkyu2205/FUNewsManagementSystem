@@ -1,0 +1,34 @@
+﻿@page
+@model NGUYENHOANGLONG_PRN232_A02_FE.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+<h1>Đăng nhập</h1>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+            {
+                <div class="alert alert-danger">@Model.ErrorMessage</div>
+            }
+
+            <div class="form-group">
+                <label asp-for="LoginRequest.Email" class="control-label"></label>
+                <input asp-for="LoginRequest.Email" class="form-control" />
+                <span asp-validation-for="LoginRequest.Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="LoginRequest.Password" class="control-label"></label>
+                <input asp-for="LoginRequest.Password" type="password" class="form-control" />
+                <span asp-validation-for="LoginRequest.Password" class="text-danger"></span>
+            </div>
+            <br />
+            <div class="form-group">
+                <input type="submit" value="Đăng nhập" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>

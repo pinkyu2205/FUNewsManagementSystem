@@ -1,0 +1,43 @@
+﻿@page
+@model NGUYENHOANGLONG_PRN232_A02_FE.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Quản lý Tài khoản";
+}
+<h1>Quản lý Tài khoản</h1>
+<p>
+    <a asp-page="Create" class="btn btn-primary">Tạo mới</a>
+</p>
+
+@if (Model.Accounts != null && Model.Accounts.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Tên</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var account in Model.Accounts)
+            {
+                <tr>
+                    <td>@account.AccountId</td>
+                    <td>@account.AccountName</td>
+                    <td>@account.AccountEmail</td>
+                    <td>@account.AccountRole</td>
+                    <td>
+                        <a asp-page="./Edit" asp-route-id="@account.AccountId">Sửa</a> |
+                        <a asp-page="./Delete" asp-route-id="@account.AccountId">Xóa</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>Không có tài khoản nào.</p>
+}

@@ -1,0 +1,39 @@
+﻿@page
+@model NGUYENHOANGLONG_PRN232_A02_FE.Pages.Admin.DeleteModel
+@{
+    ViewData["Title"] = "Xóa Tài khoản";
+}
+<h1>Xác nhận Xóa</h1>
+
+@if (!string.IsNullOrEmpty(Model.ErrorMessage))
+{
+    <div class="alert alert-danger">@Model.ErrorMessage</div>
+}
+
+@if (Model.Account != null)
+{
+    <h3>Bạn có chắc chắn muốn xóa tài khoản này?</h3>
+    <div>
+        <hr />
+        <dl class="row">
+            <dt class="col-sm-3">ID Tài khoản</dt>
+            <dd class="col-sm-9">@Model.Account.AccountId</dd>
+
+            <dt class="col-sm-3">Tên tài khoản</dt>
+            <dd class="col-sm-9">@Model.Account.AccountName</dd>
+
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Account.AccountEmail</dd>
+        </dl>
+
+        <form method="post">
+            <input type="submit" value="Xác nhận Xóa" class="btn btn-danger" />
+            <a asp-page="./Index" class="btn btn-secondary">Hủy</a>
+        </form>
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">Không tìm thấy tài khoản.</div>
+    <a asp-page="./Index" class="btn btn-secondary">Quay lại Danh sách</a>
+}

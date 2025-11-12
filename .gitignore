@@ -1,0 +1,22 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.sln.docstates
+
+# .NET Core
+**/bin/
+**/obj/
+
+# Rider
+.idea/
+
+# Mac
+.DS_Store
+
+# Tệp tin tạm
+*.swp
+*~
+
+# User Secrets
+**/secrets.json
